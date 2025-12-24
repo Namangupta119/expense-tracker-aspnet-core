@@ -1,0 +1,44 @@
+﻿@model ExpenseTracker.ViewModels.ExpenseFormViewModel
+
+<h2>Edit Expense</h2>
+
+<form asp-action="Edit" method="post">
+	<input type="hidden" asp-for="Expense.Id" />
+
+	<div class="mb-3">
+		<label class="form-label" asp-for="Expense.Title"></label>
+		<input asp-for="Expense.Title" class="form-control" />
+		<span asp-validation-for="Expense.Title" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Expense.Amount" class="form-label"></label>
+		<input asp-for="Expense.Amount" class="form-control" type="number" />
+		<span asp-validation-for="Expense.Amount" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Expense.Date" class="form-label"></label>
+		<input asp-for="Expense.Date" type="date" class="form-control" />
+		<span asp-validation-for="Expense.Date" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label class="form-label">Category</label>
+		<select asp-for="Expense.Category" class="form-control">
+			<option value="">-- Select Category --</option>
+			@foreach(var c in Model.Categories)
+			{
+				<option value="@c">@c</option>
+			}
+		</select>
+		<span asp-validation-for="Expense.Category" class="text-danger"></span>
+	</div>
+
+	<button class="btn btn-primary">Update</button>
+	<a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

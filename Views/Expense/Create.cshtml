@@ -1,0 +1,46 @@
+﻿@model ExpenseTracker.ViewModels.ExpenseFormViewModel
+
+<h2>Add Expense</h2>
+
+<form asp-action="Create" method="post" novalidate>
+	<div class="mb-3">
+		<label asp-for="Expense.Title" class="form-label"></label>
+		<input asp-for="Expense.Title" class="form-control" />
+		<span asp-validation-for="Expense.Title" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Expense.Amount" class="form-label"></label>
+		<input asp-for="Expense.Amount" class="form-control" type="number" />
+		<span asp-validation-for="Expense.Amount" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Expense.Date" class="form-label"></label>
+		<input asp-for="Expense.Date" class="form-control" type="date" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+		<span asp-validation-for="Expense.Date" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label class="form-label">Select Category</label>
+		<select name="Expense.Category" id="Expense_Category" class="form-control">
+			<option value="">-- Select Category --</option>
+			@foreach(var c in Model.Categories)
+			{
+				<option value="@c">@c</option>
+			}
+		</select>
+
+		<span asp-validation-for="Expense.Category" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label class="form-label">Or Add New Category</label>
+		<input name="NewCategory" class="form-control" asp-for="NewCategory" placeholder="e.g Food, Travel" />
+	</div>
+	<button class="btn btn-primary">Save</button>
+	<a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts{
+	<partial name="_ValidationScriptsPartial" />
+}

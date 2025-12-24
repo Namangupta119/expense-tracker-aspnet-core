@@ -1,0 +1,66 @@
+﻿@model List<ExpenseTracker.ViewModels.MonthlyExpenseChartViewModel>
+
+<h2>Monthly Expense Summary</h2>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<div class="card mb-4">
+	<div class="card-body">
+		<canvas id="monthlyChart" height="100"></canvas>
+		<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>Month</th>
+			<th>Total Expense</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Month</td>
+				<td>₹ @item.Total</td>
+			</tr>
+		}
+	</tbody>
+</table>
+	</div>
+</div>
+
+
+@section Scripts{
+	<script>
+		const labels = @Html.Raw(
+			System.Text.Json.JsonSerializer.Serialize(
+				Model.Select(x=>x.Month)
+			)
+		);
+
+		const data = @Html.Raw(
+			System.Text.Json.JsonSerializer.Serialize(
+				Model.Select(x=>x.Total)
+			)
+		);
+
+		const ctx = document.getElementById('monthlyChart').getContext('2d');
+
+		new Chart(ctx, {
+			type: 'bar',
+			data: {
+				labels: labels,
+				datasets: [{
+					label: 'Monthly Expenses',
+					data: data,
+				}]
+			},
+			options: {
+				responsive: true,
+				scales: {
+					y:{
+						beginAtZero: true
+					}
+				}
+			}
+		});
+	</script>
+}

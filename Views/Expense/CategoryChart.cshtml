@@ -1,0 +1,35 @@
+﻿@model List<ExpenseTracker.ViewModels.CategoryChartViewModel>
+
+<h2 class="mb-4">Category-wise Expense</h2>
+
+<div style="max-width: 500px; height: 400px; margin: auto">
+	<canvas id="categoryChart" ></canvas>
+</div>
+
+@section Scripts{
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<script>
+		const labels = @Html.Raw(
+			System.Text.Json.JsonSerializer.Serialize(Model.Select(x=>x.Category))
+		);
+
+		const data = @Html.Raw(
+			System.Text.Json.JsonSerializer.Serialize(Model.Select(x=>x.Total))
+		);
+
+		new Chart(document.getElementById('categoryChart'),{
+		type: 'doughnut',
+			data: {
+				labels: labels,
+				datasets: [{
+					data: data
+				}]
+			},
+			options: {
+				responsive: true,
+				maintainAspectRatio: false
+			}
+		});
+	</script>
+}

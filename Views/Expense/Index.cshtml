@@ -1,0 +1,70 @@
+﻿@model ExpenseTracker.ViewModels.ExpenseFilterViewModel
+
+@{
+	ViewData["Title"] = "Expenses";
+}
+
+<h2>Expenses</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">Add Expense</a>
+
+<form method="get" class="row g-2 mb-3">
+	<div class="col-md-3">
+		<input name="category" value="@Model.Category" class="form-control" placeholder="Category" />
+	</div>
+
+	<div class="col-md-3">
+		<input type="date" name="fromDate" class="form-control" value="@Model.FromDate?.ToString("yyyy-MM-dd")" />
+	</div>
+
+	<div class="col-md-3">
+		<input type="date" name="toDate" class="form-control" value="@Model.ToDate?.ToString("yyyy-MM-dd")" />
+	</div>
+
+	<div class="col-md-3">
+		<button class="btn btn-primary w-100">Filter</button>
+	</div>
+</form>
+
+<a asp-action="Export" asp-route-category="@Model.Category" asp-route-formData="@Model.FromDate" asp-route-toDate="@Model.ToDate" class="btn btn-outline-secondary mb-3">
+	Export CSV
+</a>
+
+<a asp-action="ExportExcel" asp-route-category="@Model.Category" asp-route-fromDate="@Model.FromDate" asp-route-toDate="@Model.ToDate" class="btn btn-outline-success mb-3">Export Excel</a>
+
+<div class="alert alert-info">
+	<strong>Total Expense: </strong>
+	₹ @Model.TotalAmount
+</div>
+
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>Title</th>
+			<th>Amount</th>
+			<th>Date</th>
+			<th>Category</th>
+			<th>Action</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var e in Model.Expenses)
+		{
+			<tr>
+				<td>@e.Title</td>
+				<td>@e.Amount</td>
+				<td>@e.Date.ToShortDateString()</td>
+				<td>@e.Category</td>
+				<td>
+
+					<a asp-action="Edit" asp-route-id="@e.Id" class="btn btn-warning btn me-1">Edit</a>
+
+					<form asp-action="Delete" method="post" style="display:inline">
+						<input type="hidden" name="id" value="@e.Id" />
+						<button class="btn btn-danger btn-sm">Delete</button>
+					</form>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
